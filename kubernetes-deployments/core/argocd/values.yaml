@@ -298,6 +298,7 @@ argocd-apps:
 
             argocd-image-updater.argoproj.io/cf.helm.image-name: cloudflare-tunnel.controllers.main.containers.main.image.repository
             argocd-image-updater.argoproj.io/cf.helm.image-tag: cloudflare-tunnel.controllers.main.containers.main.image.tag
+            argocd-image-updater.argoproj.io/cf.ignore-tags: "*alpha*,*dev*,*arm*"
         spec:
           project: infrastructure
           source:
