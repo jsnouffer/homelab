@@ -4,5 +4,5 @@ helm:
     value: cloudflare/cloudflared
     forcestring: true
   - name: cloudflare-tunnel.controllers.main.containers.main.image.tag
-    value: 2028-735442ba3f83-amd64
+    value: 2046-95a2e917c062-amd64
     forcestring: true
