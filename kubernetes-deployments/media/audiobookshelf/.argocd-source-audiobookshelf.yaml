@@ -4,5 +4,5 @@ helm:
     value: advplyr/audiobookshelf
     forcestring: true
   - name: audiobookshelf.controllers.main.containers.main.image.tag
-    value: v3
+    value: 3.0.1
     forcestring: true
