@@ -18,10 +18,19 @@ traefik:
     limits:
       cpu: 250m
       memory: 384Mi
-  logs:
-    general:
-      # -- Alternative logging levels are DEBUG, PANIC, FATAL, ERROR, WARN, and INFO.
-      level: ERROR
+  log:
+    level: WARN
+    format: json
+  accessLog:
+    enabled: true
+    filters:
+      statusCodes: "400-599"
+      retryAttempts: true
+      minDuration: "10ms"
+    fields:
+      defaultMode: keep # Moved out of fields.general
+      headers:
+        defaultMode: drop
   metrics:
     prometheus: null
   securityContext:
@@ -32,9 +41,9 @@ traefik:
     runAsNonRoot: true
     runAsUser: 65532
   service:
-    type: LoadBalancer
     spec:
       externalTrafficPolicy: Local
+      type: LoadBalancer
     annotations:
       metallb.universe.tf/ip-allocated-from-pool: ip-address-pool-100
       metallb.universe.tf/loadBalancerIPs: 192.168.30.100

@@ -1,8 +1,8 @@
 apiVersion: v2
 name: traefik
-version: v3.7.0
+version: v3.8.2
 dependencies:
   - name: traefik
-    version: 40.0.0
+    version: 43.3.1
     repository: https://traefik.github.io/charts
     condition: traefik.enabled

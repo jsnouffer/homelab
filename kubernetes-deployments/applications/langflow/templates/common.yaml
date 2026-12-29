@@ -1,5 +1,0 @@
-{{- with $.Values.langflow }}
-{{- if .enabled }}
-{{- include "common.all" $ -}}
-{{- end }}
-{{- end }}
