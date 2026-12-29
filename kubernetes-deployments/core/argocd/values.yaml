@@ -105,6 +105,13 @@ argocd-apps:
       destinations: *app-projects-destinations
       clusterResourceWhitelist: *app-projects-cluster-resource-whitelist
       namespaceResourceWhitelist: *app-projects-ns-resource-whitelist
+    confluent:
+      description: Project for Confluent platform deployments
+      finalizers: *app-projects-finalizers
+      sourceRepos: *app-projects-source-repos
+      destinations: *app-projects-destinations
+      clusterResourceWhitelist: *app-projects-cluster-resource-whitelist
+      namespaceResourceWhitelist: *app-projects-ns-resource-whitelist
     core:
       description: Project for core services
       finalizers: *app-projects-finalizers
@@ -229,6 +236,35 @@ argocd-apps:
           project: automation
           source:
             repoURL: *gitops-repo-url
+            targetRevision: *gitops-repo-revision
+            path: '{{ .path.path }}'
+            helm: *appsets-helm
+          destination: *appsets-destination
+          revisionHistoryLimit: 5
+          syncPolicy:
+            syncOptions: *appsets-sync-options
+          ignoreDifferences: []
+      syncPolicy:
+        preserveResourcesOnDeletion: true
+        applicationsSync: sync
+    confluent:
+      goTemplate: true
+      generators:
+      - git:
+          repoURL: &confluent-repo-url git@github.com:jsnouffer/homelab-confluent.git
+          revision: *gitops-repo-revision
+          directories:
+          - path: deployments/*
+      template:
+        metadata:
+          name: '{{ base .path.path }}'
+          labels: {}
+          annotations:
+            argocd.argoproj.io/manifest-generate-paths: .
+        spec:
+          project: confluent
+          source:
+            repoURL: *confluent-repo-url
             targetRevision: *gitops-repo-revision
             path: '{{ .path.path }}'
             helm: *appsets-helm

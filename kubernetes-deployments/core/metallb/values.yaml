@@ -23,4 +23,4 @@ metallb:
     ip-address-pool-100:
       addresses:
         - 192.168.30.100-192.168.30.109
-      autoAssign: true
+      autoAssign: false
