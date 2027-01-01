@@ -6,9 +6,9 @@ sources:
   - https://github.com/crossplane/crossplane/tree/main/cluster/charts/crossplane
   - https://github.com/crossplane/crossplane
   - https://github.com/crossplane/crossplane-runtime
-version: 2.0.2
+version: 2.5.0
 dependencies:
   - name: crossplane
-    version: 2.0.2
+    version: 2.5.0
     repository: https://charts.crossplane.io/stable
     condition: crossplane.enabled
